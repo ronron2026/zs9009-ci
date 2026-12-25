@@ -1,0 +1,17 @@
+name: matrix-probe
+on: workflow_dispatch
+jobs:
+  fan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      max-parallel: 8
+      matrix:
+        shard: [1,2,3,4,5,6,7,8]
+    steps:
+      - run: |
+          echo "shard ${{ matrix.shard }} on $(hostname) start $(date -u +%H:%M:%S)"
+          python3 -c "import math,time;t=time.time();s=0.0
+          [s:=s+math.sqrt(i) for i in range(2_000_000)]
+          print('shard ${{ matrix.shard }} work', round(time.time()-t,2), round(s,1))"
+          sleep 20

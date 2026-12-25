@@ -1,0 +1,22 @@
+name: zs9009-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: spec
+        run: |
+          echo "HOST=$(hostname)"; nproc; free -g | head -2; df -h / | tail -1
+          python3 -c "import platform;print('py',platform.python_version())"
+      - name: cpu-bench
+        run: |
+          python3 - <<'EOF'
+          import time,math,json
+          t=time.time(); s=0.0
+          for i in range(3_000_000): s+=math.sqrt(i)
+          print(json.dumps({'sum':round(s,2),'sec':round(time.time()-t,3)}))
+          EOF

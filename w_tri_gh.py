@@ -30,6 +30,7 @@ def one(seed):
 
 
 def main():
+    base = 5000000 + shard * 100000
     t0 = time.time()
     cases = 0
     total = 0
